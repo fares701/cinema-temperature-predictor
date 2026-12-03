@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Predict cinema room temperature using a trained five-input machine learning model.">
+  <title>Cinema Temperature Predictor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page-shell">
+    <nav class="topbar">
+      <a class="brand" href="#" aria-label="Cinema AI home">
+        <span class="brand-mark">°</span>
+        <span>CINEMA<span class="brand-muted">AI</span></span>
+      </a>
+      <span class="top-tag"><span class="live-dot"></span> PREDICTION SYSTEM</span>
+    </nav>
+
+    <section class="hero">
+      <div class="eyebrow"><span class="eyebrow-line"></span> SMART BUILDING / AI MODEL</div>
+      <h1>Know the room.<br><span>Before it changes.</span></h1>
+      <p class="hero-copy">Enter the current cinema conditions to estimate the room temperature 10 minutes ahead.</p>
+    </section>
+
+    <section class="workspace">
+      <form class="input-panel" id="prediction-form">
+        <div class="panel-heading">
+          <div>
+            <p class="section-kicker">MODEL INPUTS</p>
+            <h2>Room conditions</h2>
+          </div>
+          <span class="input-count">05 INPUTS</span>
+        </div>
+
+        <div class="fields-grid">
+          <label class="field">
+            <span class="field-label">Current room temperature <span>°C</span></span>
+            <input id="room-temp" type="number" step="any" placeholder="e.g. 24.5" required>
+            <small>Measured inside the cinema now</small>
+          </label>
+
+          <label class="field">
+            <span class="field-label">Previous room temperature <span>°C</span></span>
+            <input id="previous-temp" type="number" step="any" placeholder="e.g. 24.2" required>
+            <small>Previous recorded dataset sample</small>
+          </label>
+
+          <label class="field">
+            <span class="field-label">Outside temperature <span>°C</span></span>
+            <input id="outside-temp" type="number" step="any" placeholder="e.g. 29.0" required>
+            <small>Current outdoor temperature</small>
+          </label>
+
+          <label class="field">
+            <span class="field-label">Cinema occupation</span>
+            <select id="occupation" required>
+              <option value="" disabled selected>Select occupation</option>
+              <option value="0">Empty (0)</option>
+              <option value="1">Occupied (1)</option>
+            </select>
+            <small>Whether people are inside</small>
+          </label>
+
+          <label class="field field-wide">
+            <span class="field-label">Air conditioning status</span>
+            <div class="choice-row">
+              <label class="choice">
+                <input type="radio" name="ac" value="0" checked>
+                <span><i class="choice-dot"></i> OFF</span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="ac" value="1">
+                <span><i class="choice-dot"></i> ON</span>
+              </label>
+            </div>
+            <small>Select the current AC state</small>
+          </label>
+        </div>
+
+        <div class="form-actions">
+          <button class="predict-button" type="submit">
+            <span>Predict temperature</span>
+            <span class="button-arrow">↗</span>
+          </button>
+          <button class="reset-button" type="reset">Clear inputs</button>
+        </div>
+        <p class="form-error" id="form-error" role="alert"></p>
+      </form>
+
+      <aside class="result-panel" aria-live="polite">
+        <div class="result-top">
+          <span class="result-icon">⌁</span>
+          <span class="result-label">MODEL OUTPUT</span>
+        </div>
+        <div class="result-content" id="result-content">
+          <div class="placeholder-graphic">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="thermo">°</div>
+          </div>
+          <p class="result-placeholder-title">Your prediction<br>will appear here</p>
+          <p class="result-placeholder-copy">Complete the five inputs and run the model.</p>
+        </div>
+        <div class="result-foot">
+          <span>FORECAST WINDOW</span>
+          <strong>10 MINUTES</strong>
+        </div>
+      </aside>
+    </section>
+
+    <footer class="footer">
+      <span> CINEMA AI · FIVE-INPUT LINEAR REGRESSION</span>
+      <span>MODEL-BASED ESTIMATE · NOT A SENSOR READING</span>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
